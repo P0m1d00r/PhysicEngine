@@ -17,12 +17,12 @@ def closeMenu():
     global leftMenu
     leftMenu = True
 
-def closeGame():
-    pygame.quit()
-    sys.exit()
-
 def restartGame():
     menuActions.append('RESTART')
+    closeMenu()
+
+def openMainMenu():
+    menuActions.append('OPEN_MAIN_MENU')
     closeMenu()
 
 def addPlayerMass():
@@ -89,7 +89,7 @@ def openGameMenu(screen: pygame.Surface, player: WorldObject, clock: pygame.time
         [
             Button('Continue', int(screenMiddleX(8)), 8, 8, 1, closeMenu),
             Button('Restart', int(screenMiddleX(8)), 10, 8, 1, restartGame),
-            Button('Quit', int(screenMiddleX(8)), 12, 8, 1, closeGame)
+            Button('Quit', int(screenMiddleX(8)), 12, 8, 1, openMainMenu)
         ],
         [
             Stat('Mass', getMass, int(screenMiddleX(3) - 5), 2, addPlayerMass, subPlayerMass),
@@ -103,6 +103,7 @@ def openGameMenu(screen: pygame.Surface, player: WorldObject, clock: pygame.time
         clock.tick(60)
 
         if leftMenu:
+            leftMenu = False
             return menuActions
 
         # check hover

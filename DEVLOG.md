@@ -66,3 +66,8 @@ I will try to polish it tomorrow but as I told before I am very happy about toda
 Today I was mostly focusing on building map... I added camera movement so I can make maps bigger than that window... 
 I lost much time testing that maps... maybe they are no perfect, but they are good enough... I don't really like current colors, 
 so I will probably change them in nearest future... but as for now I need to go to sleep
+
+### 28.11.2026 Day 10:
+
+Today I was working on main menu... for now I manage to create main screen and level selector...
+tbh I don't really know what else I can write about that... it works

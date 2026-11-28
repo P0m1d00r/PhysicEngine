@@ -86,9 +86,9 @@ def mainMenu(screen: pygame.Surface, clock: pygame.time.Clock):
         elif openGameSelector:
             openGameSelector = False
             gameSelectorMenu(screen, clock)
-            quitGameSelector = False
 
         if startGame:
+            startGame = False
             return levelNumber
 
         #check hover
@@ -117,6 +117,7 @@ def settingsMenu(screen: pygame.Surface, clock: pygame.time.Clock):
 
 def gameSelectorMenu(screen: pygame.Surface, clock: pygame.time.Clock):
     global quitGameSelector
+    quitGameSelector = False
 
     GAME_SELECTION_LAYOUT: tuple[list[Button], list[Stat], list[LevelMiniature]] = (
         [],
@@ -131,6 +132,7 @@ def gameSelectorMenu(screen: pygame.Surface, clock: pygame.time.Clock):
         clock.tick(60)
 
         if quitGameSelector:
+            quitGameSelector = False
             return
 
         # draw menu
@@ -139,7 +141,7 @@ def gameSelectorMenu(screen: pygame.Surface, clock: pygame.time.Clock):
             lvl = GAME_SELECTION_LAYOUT[2][i]
             text = f'LEVEL {i + 1}'
             label = FONT_LEVEL_LABEL.render(text, True, (255, 255, 255))
-            labelRect = label.get_rect(center=(lvl.x + label.get_width() / 2, lvl.y - (label.get_height() / 2) ))
+            labelRect = label.get_rect(center=(lvl.x + label.get_width() / 2, lvl.y - (label.get_height() / 2)))
             screen.blit(label, labelRect)
         drawMenu(screen, GAME_SELECTION_LAYOUT)
         pygame.display.flip()
@@ -148,6 +150,3 @@ def gameSelectorMenu(screen: pygame.Surface, clock: pygame.time.Clock):
         events = pygame.event.get()
         checkMenuEvents(events, GAME_SELECTION_LAYOUT)
         checkGameSelectorEvents(events)
-
-
-

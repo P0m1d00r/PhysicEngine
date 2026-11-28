@@ -50,7 +50,10 @@ def generateFrame(screen: pygame.Surface, world: World):
         drawObject(object, screen)
     pygame.display.flip()
 
-
+def openMainMenu(screen: pygame.Surface, clock: pygame.time.Clock):
+    global level
+    level = mainMenu(screen, clock)
+    buildLevel(level)
 
 def checkEvents(events: list[pygame.event.Event] ,player: WorldObject):
     global jumpingCooldown
@@ -107,6 +110,9 @@ def game(screen: pygame.Surface, clock: pygame.time.Clock):
         for action in menuActions:
             if action == 'RESTART':
                 buildLevel(level)
+            if action == 'OPEN_MAIN_MENU':
+                openMainMenu(screen, clock)
+
         menuActions = []
 
         # opening menu/ frame generation
@@ -133,5 +139,5 @@ if __name__ == "__main__":
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     clock = pygame.time.Clock()
-    level = mainMenu(screen, clock)
+    openMainMenu(screen, clock)
     game(screen, clock)
