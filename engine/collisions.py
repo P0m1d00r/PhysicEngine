@@ -17,7 +17,7 @@ class Collision:
     mtvDepth: float
     contactPoints: list[Position] = field(default_factory=list)
 
-def getRectangleCorners(obj: WorldObject):
+def getRectangleCorners(obj: WorldObject) -> list[Position]:
     corners = []
     if obj.mesh.type != "rectangle":
         return corners

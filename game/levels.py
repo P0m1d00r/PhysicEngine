@@ -1,12 +1,12 @@
 from engine.classes import WorldObject, Rectangle, Circle, Position
 
-levels = [
-    [
+levels: list[tuple[list[WorldObject], WorldObject]] = [
+    (
         [
             # floor
             WorldObject(mass=0, position=Position(30.5, 1.75), mesh=Rectangle(width=61, height=2.5), rotation=0, restitution=0, color='#4d3f38'),
             WorldObject(mass=0, position=Position(71, 1.75), mesh=Rectangle(width=8, height=2.5), rotation=0, restitution=0, color='#4d3f38'),
-            WorldObject(mass=0, position=Position(50, 0.25), mesh=Rectangle(width=100, height=0.5), rotation=0, restitution=0, color='#4d3f38'),
+            WorldObject(mass=0, position=Position(37.5, 0.25), mesh=Rectangle(width=75, height=0.5), rotation=0, restitution=0, color='#4d3f38'),
 
             # jumps
             WorldObject(mass=0, position=Position(6, 3.5), mesh=Rectangle(width=1, height=1), rotation=0, restitution=0.5, color='#bdaa97'),
@@ -67,8 +67,8 @@ levels = [
         ],
 
         WorldObject(mass=0, position=Position(3, 23.5), mesh=Rectangle(width=1, height=1), rotation=0, restitution=0.5, color='#00ff00'),
-    ],
-    [
+    ),
+    (
         [
             # floor
             WorldObject(mass=0, position=Position(10, 1.75), mesh=Rectangle(width=20, height=2.5), rotation=0, restitution=0, color='#4d3f38'),
@@ -113,8 +113,8 @@ levels = [
         ],
 
         WorldObject(mass=0, position=Position(3, 19.5), mesh=Rectangle(width=1, height=1), rotation=0, restitution=0.5, color='#00ff00'),
-    ],
-    [
+    ),
+    (
         [
             # floor
             WorldObject(mass=0, position=Position(20, 1.75), mesh=Rectangle(width=40, height=2.5), rotation=0, restitution=0, color='#4d3f38'),
@@ -163,8 +163,8 @@ levels = [
         ],
 
         WorldObject(mass=0, position=Position(3, 29), mesh=Rectangle(width=1, height=1), rotation=0, restitution=0.5, color='#00ff00'),
-    ],
-    [
+    ),
+    (
         [
             # floor
             WorldObject(mass=0, position=Position(29, 1.75), mesh=Rectangle(width=58, height=2.5), rotation=0, restitution=0, color='#4d3f38'),
@@ -189,5 +189,5 @@ levels = [
         ],
 
         WorldObject(mass=0, position=Position(73, 3.5), mesh=Rectangle(width=1, height=1), rotation=0, restitution=0.5, color='#00ff00'),
-    ],
+    ),
 ]

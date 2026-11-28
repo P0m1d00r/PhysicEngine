@@ -2,8 +2,9 @@ from engine.world import World
 from engine.classes import WorldObject, Circle, Rectangle, Position
 from engine.collisions import getRectangleCorners, checkColision
 from game.config import SCALE, SCREEN_HEIGHT, SCREEN_WIDTH, MAP_WIDTH, MAP_HEIGHT
-from game.menu import openMenu
+from game.gameMenu import openGameMenu
 from game.levels import levels
+from game.mainMenu import mainMenu
 import pygame
 import threading
 import sys
@@ -42,6 +43,7 @@ def resetJumpCooldown():
 
 
 
+
 def generateFrame(screen: pygame.Surface, world: World):
     screen.fill((53, 53, 64))
     for object in world.objects:
@@ -50,11 +52,11 @@ def generateFrame(screen: pygame.Surface, world: World):
 
 
 
-def checkEvents(player: WorldObject):
+def checkEvents(events: list[pygame.event.Event] ,player: WorldObject):
     global jumpingCooldown
     global activateMenu
 
-    for event in pygame.event.get():
+    for event in events:
         if event.type == pygame.QUIT:
             pygame.quit()
             sys.exit()
@@ -86,7 +88,7 @@ def buildLevel(level: int):
     world.objects.append(player)
     world.objects.append(finish)
 
-def main():
+def game(screen: pygame.Surface, clock: pygame.time.Clock):
     # config and settings
     global activateMenu
     global world
@@ -94,16 +96,13 @@ def main():
     global level
     global menuActions
 
-    buildLevel(0)
-
-    pygame.init()
-    screen = pygame.display.set_mode((SCREEN_WIDTH,SCREEN_HEIGHT))
-    clock = pygame.time.Clock()
+    buildLevel(level)
 
     # event loop
     while True:
         # actions
-        checkEvents(player)
+        events = pygame.event.get()
+        checkEvents(events, player)
 
         for action in menuActions:
             if action == 'RESTART':
@@ -113,7 +112,7 @@ def main():
         # opening menu/ frame generation
         if activateMenu:
             activateMenu = False
-            menuActions = openMenu(screen, player, clock)
+            menuActions = openGameMenu(screen, player, clock)
             continue
         else:
             generateFrame(screen, world)
@@ -131,4 +130,8 @@ def main():
                 level = 0
                 buildLevel(level)
 if __name__ == "__main__":
-    main()
+    pygame.init()
+    screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    clock = pygame.time.Clock()
+    level = mainMenu(screen, clock)
+    game(screen, clock)
