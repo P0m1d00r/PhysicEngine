@@ -1,4 +1,4 @@
-from .config import getMenuScale, getScreenWidth, getScale, MAP_WIDTH, MAP_HEIGHT, menuScaleMultiplier
+from .config import getMenuScale, getScreenWidth, MAP_WIDTH, MAP_HEIGHT, getFontButton, getFontStat
 from collections.abc import Callable
 from engine.classes import WorldObject
 from engine.collisions import getRectangleCorners
@@ -7,8 +7,6 @@ from typing import Literal
 
 pygame.font.init()
 
-FONT_BUTTON = pygame.font.SysFont('Arial', int(24 * menuScaleMultiplier * getScale() / 40))
-FONT_STAT = pygame.font.SysFont('Arial', int(18 * menuScaleMultiplier * getScale() / 40))
 
 def screenMiddleX(width: int):
     screenWidth = getScreenWidth()
@@ -26,6 +24,7 @@ class Button:
         self.action = action
 
     def draw(self, screen: pygame.Surface):
+        fontButton = getFontButton()
         if self.isHovered:
             x = self.x * getMenuScale()
             y = self.y * getMenuScale()
@@ -35,7 +34,7 @@ class Button:
             pygame.draw.rect(screen, self.color, (x + 5, y - 5, width, height))
 
             pygame.draw.rect(screen, '#e39347', (x, y, width, height))
-            label = FONT_BUTTON.render(self.text, True, (255, 255, 255))
+            label = fontButton.render(self.text, True, (255, 255, 255))
             labelRect = label.get_rect(center=(x + width / 2, y + height / 2))
             screen.blit(label, labelRect)
         else:
@@ -47,7 +46,7 @@ class Button:
             pygame.draw.rect(screen, '#e39347', (x + 5, y - 5, width, height))
 
             pygame.draw.rect(screen, self.color, (x, y, width, height))
-            label = FONT_BUTTON.render(self.text, True, (255, 255, 255))
+            label = fontButton.render(self.text, True, (255, 255, 255))
             labelRect = label.get_rect(center=(x + width / 2, y + height / 2))
             screen.blit(label, labelRect)
 
@@ -82,14 +81,17 @@ class Stat:
         downArrowX = x + width * 1.1
         downArrowY = y + height - arrowHeight
 
+        fontButton = getFontButton()
+        fontStat = getFontStat()
+
         value = self.getValue()
         pygame.draw.rect(screen, '#555565', (x, y, width, height))
-        label = FONT_BUTTON.render(value, True, '#ffffff')
+        label = fontButton.render(value, True, '#ffffff')
         labelRect = label.get_rect(center=(x + width / 2, y + height / 2))
         screen.blit(label, labelRect)
 
         pygame.draw.rect(screen, '#e39347', (x, y + height, width, height / 2))
-        label = FONT_STAT.render(self.text, True, '#ffffff')
+        label = fontStat.render(self.text, True, '#ffffff')
         labelRect = label.get_rect(center=(x + width / 2, (y + height) + height / 4))
         screen.blit(label, labelRect)
 

@@ -1,9 +1,18 @@
+import pygame
+
+pygame.font.init()
+
 screen_width = 1920
 screen_height = 1080
 scale = screen_width / 48
 MAP_WIDTH = 75
 MAP_HEIGHT = 37.5
 menuScaleMultiplier = 2
+
+fontLevelLabel: pygame.font.Font = None
+fontButton: pygame.font.Font = None
+fontStat: pygame.font.Font = None
+
 
 def getScreenWidth():
     return screen_width
@@ -12,15 +21,19 @@ def setScreenWidth(value: int):
     global scale
     screen_width = value
     scale = value / 48
+    reloadFonts()
 def getScreenHeight():
     return screen_height
 def setScreenHeight(value: int):
     global screen_height
     screen_height = value
 
+def setMenuScaleMultiplier(value: int):
+    global menuScaleMultiplier
+    menuScaleMultiplier = value
+    reloadFonts()
 def getMenuScale():
     return menuScaleMultiplier * scale
-
 def getScale():
     return scale
 
@@ -28,3 +41,18 @@ def getMapHeight():
     return MAP_HEIGHT * scale
 def getMapWidth():
     return MAP_WIDTH * scale
+
+
+def getFontLevelLabel():
+    return fontLevelLabel
+def getFontButton():
+    return fontButton
+def getFontStat():
+    return fontStat
+def reloadFonts():
+    global fontLevelLabel, fontButton, fontStat
+    fontLevelLabel = pygame.font.SysFont('Arial', int(32 * menuScaleMultiplier * scale / 40))
+    fontButton = pygame.font.SysFont('Arial', int(24 * menuScaleMultiplier * scale / 40))
+    fontStat = pygame.font.SysFont('Arial', int(18 * menuScaleMultiplier * scale / 40))
+
+reloadFonts()

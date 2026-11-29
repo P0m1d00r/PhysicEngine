@@ -1,12 +1,10 @@
 from .menuUtils import Button, Stat, LevelMiniature, screenMiddleX, checkMenuEvents, checkMenuHover, drawMenu
 from functools import partial
-from .config import getScale, getMenuScale, getScreenWidth, menuScaleMultiplier
+from .config import getMenuScale, getScreenWidth, getFontLevelLabel
 from game.levels import levels
 import pygame
 import sys
 
-
-FONT_LEVEL_LABEL = pygame.font.SysFont('Arial', int(32 * menuScaleMultiplier * getScale() / 40))
 
 openSettings = False
 openGameSelector = False
@@ -142,10 +140,11 @@ def gameSelectorMenu(screen: pygame.Surface, clock: pygame.time.Clock):
 
         # draw menu
         screen.fill('#353540')
+        fontLevelLabel = getFontLevelLabel()
         for i in range(len(GAME_SELECTION_LAYOUT[2])):
             lvl = GAME_SELECTION_LAYOUT[2][i]
             text = f'LEVEL {i + 1}'
-            label = FONT_LEVEL_LABEL.render(text, True, (255, 255, 255))
+            label = fontLevelLabel.render(text, True, (255, 255, 255))
             menuScale = getMenuScale()
             labelRect = label.get_rect(center=(lvl.x * menuScale + label.get_width() / 2, lvl.y * menuScale - (label.get_height() / 2)))
             screen.blit(label, labelRect)
