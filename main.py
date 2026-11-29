@@ -1,7 +1,7 @@
 from engine.world import World
 from engine.classes import WorldObject, Circle, Rectangle, Position
 from engine.collisions import getRectangleCorners, checkColision
-from game.config import SCALE, SCREEN_HEIGHT, SCREEN_WIDTH, MAP_WIDTH, MAP_HEIGHT
+from game.config import getMapWidth, getMapHeight, getScale, getScreenWidth, getScreenHeight
 from game.gameMenu import openGameMenu
 from game.levels import levels
 from game.mainMenu import mainMenu
@@ -20,19 +20,24 @@ player = WorldObject(mass=1, position=Position(1, 4.5), mesh=Circle(radius=0.5),
 finish = WorldObject(mass=0, position=Position(3, 10), mesh=Rectangle(width=1, height=1), rotation=0, restitution=0.5, color='#00ff00')
 
 def drawObject(object: WorldObject, screen: pygame.Surface):
-    cameraX = min(max(player.position.x * SCALE - SCREEN_WIDTH / 2, 0), MAP_WIDTH - SCREEN_WIDTH)
-    cameraY = min(max(player.position.y * SCALE - SCREEN_HEIGHT / 2, 0), MAP_HEIGHT - SCREEN_HEIGHT)
+    screenWidth = getScreenWidth()
+    screenHeight = getScreenHeight()
+    scale = getScale()
+    mapWidth = getMapWidth()
+    mapHeight = getMapHeight()
+    cameraX = min(max(player.position.x * scale - screenWidth / 2, 0), mapWidth - screenWidth)
+    cameraY = min(max(player.position.y * scale - screenHeight / 2, 0), mapHeight - screenHeight)
 
     if object.mesh.type == 'rectangle':
         corners = getRectangleCorners(object)
         corners = [corners[0], corners[2], corners[3], corners[1]]
         for i in range(len(corners)):
-            corners[i].x = corners[i].x * SCALE - cameraX
-            corners[i].y = SCREEN_HEIGHT - (corners[i].y * SCALE - cameraY)
+            corners[i].x = corners[i].x * scale - cameraX
+            corners[i].y = screenHeight - (corners[i].y * scale - cameraY)
         pygame.draw.polygon(screen, object.color, [(c.x, c.y) for c in corners])
     elif object.mesh.type == 'circle':
-        position = (object.position.x * SCALE - cameraX, SCREEN_HEIGHT - (object.position.y * SCALE - cameraY))
-        radius = object.mesh.radius * SCALE
+        position = (object.position.x * scale - cameraX, screenHeight - (object.position.y * scale - cameraY))
+        radius = object.mesh.radius * scale
         pygame.draw.circle(screen, object.color, position, radius)
 
 
@@ -137,7 +142,9 @@ def game(screen: pygame.Surface, clock: pygame.time.Clock):
                 buildLevel(level)
 if __name__ == "__main__":
     pygame.init()
-    screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    screenWidth = getScreenWidth()
+    screenHeight = getScreenHeight()
+    screen = pygame.display.set_mode((screenWidth, screenHeight))
     clock = pygame.time.Clock()
     openMainMenu(screen, clock)
     game(screen, clock)

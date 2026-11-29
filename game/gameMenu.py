@@ -1,9 +1,6 @@
-from engine.classes import WorldObject
-from .config import SCALE, SCREEN_WIDTH, SCREEN_HEIGHT, MENU_SCALE
 import pygame
 from .menuUtils import Button, Stat, LevelMiniature, screenMiddleX, checkMenuEvents, checkMenuHover, drawMenu
-import sys
-from engine.classes import Rectangle, Circle, WorldObject, Position
+from engine.classes import Rectangle, Circle, WorldObject
 
 pygame.font.init()
 
@@ -106,7 +103,6 @@ def openGameMenu(screen: pygame.Surface, player: WorldObject, clock: pygame.time
             leftMenu = False
             return menuActions
 
-        # check hover
         checkMenuHover(MENU_LAYOUT)
 
         # screen etc.

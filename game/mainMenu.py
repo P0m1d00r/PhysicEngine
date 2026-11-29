@@ -1,11 +1,12 @@
 from .menuUtils import Button, Stat, LevelMiniature, screenMiddleX, checkMenuEvents, checkMenuHover, drawMenu
 from functools import partial
-from .config import SCALE, MENU_SCALE
+from .config import getScale, getMenuScale, getScreenWidth, menuScaleMultiplier
 from game.levels import levels
 import pygame
 import sys
 
-FONT_LEVEL_LABEL = pygame.font.SysFont('Arial', int(32 * MENU_SCALE / SCALE))
+
+FONT_LEVEL_LABEL = pygame.font.SysFont('Arial', int(32 * menuScaleMultiplier * getScale() / 40))
 
 openSettings = False
 openGameSelector = False
@@ -125,8 +126,12 @@ def gameSelectorMenu(screen: pygame.Surface, clock: pygame.time.Clock):
         []
     )
 
+    offset = getScreenWidth() / 4 / getMenuScale()
+
     for i in range(len(levels)):
-        GAME_SELECTION_LAYOUT[2].append(LevelMiniature(2 + i % 2 * 11, 2 + 6 * (i // 2), 9, levels[i], partial(startGameSelectorLevel, i)))
+        x = screenMiddleX(9) + (-offset if i % 2 == 0 else offset)
+        y = 2 + 6 * (i // 2)
+        GAME_SELECTION_LAYOUT[2].append(LevelMiniature(x, y, 9, levels[i], partial(startGameSelectorLevel, i)))
 
     while True:
         clock.tick(60)
@@ -141,7 +146,8 @@ def gameSelectorMenu(screen: pygame.Surface, clock: pygame.time.Clock):
             lvl = GAME_SELECTION_LAYOUT[2][i]
             text = f'LEVEL {i + 1}'
             label = FONT_LEVEL_LABEL.render(text, True, (255, 255, 255))
-            labelRect = label.get_rect(center=(lvl.x + label.get_width() / 2, lvl.y - (label.get_height() / 2)))
+            menuScale = getMenuScale()
+            labelRect = label.get_rect(center=(lvl.x * menuScale + label.get_width() / 2, lvl.y * menuScale - (label.get_height() / 2)))
             screen.blit(label, labelRect)
         drawMenu(screen, GAME_SELECTION_LAYOUT)
         pygame.display.flip()
