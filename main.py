@@ -1,7 +1,8 @@
 from engine.world import World
 from engine.classes import WorldObject, Circle, Rectangle, Position
 from engine.collisions import getRectangleCorners, checkColision
-from game.config import getMapWidth, getMapHeight, getScale, getScreenWidth, getScreenHeight
+from game.config import getMapWidth, getMapHeight, getScale, getScreenWidth, getScreenHeight, setScreenWidth, \
+    setScreenHeight, setMenuScaleMultiplier
 from game.gameMenu import openGameMenu
 from game.levels import levels
 from game.mainMenu import mainMenu
@@ -142,9 +143,11 @@ def game(screen: pygame.Surface, clock: pygame.time.Clock):
                 buildLevel(level)
 if __name__ == "__main__":
     pygame.init()
-    screenWidth = getScreenWidth()
-    screenHeight = getScreenHeight()
-    screen = pygame.display.set_mode((screenWidth, screenHeight))
+    screen = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
+    w, h = screen.get_size()
+    setScreenWidth(w)
+    setScreenHeight(h)
+    setMenuScaleMultiplier(2)
     clock = pygame.time.Clock()
     openMainMenu(screen, clock)
     game(screen, clock)
