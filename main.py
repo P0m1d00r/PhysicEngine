@@ -1,11 +1,11 @@
 from engine.world import World
 from engine.classes import WorldObject, Circle, Rectangle, Position
 from engine.collisions import getRectangleCorners, checkColision
-from game.config import getMapWidth, getMapHeight, getScale, getScreenWidth, getScreenHeight, setScreenWidth, \
-    setScreenHeight, setMenuScaleMultiplier
+from game.config import getMapWidth, getMapHeight, getScale, getScreenWidth, getScreenHeight, setScreenWidth, setScreenHeight, setMenuScaleMultiplier
 from game.gameMenu import openGameMenu
 from game.levels import levels
 from game.mainMenu import mainMenu
+
 import pygame
 import threading
 import sys
@@ -17,8 +17,8 @@ menuActions = []
 
 level = 0
 world = World(gravity=9.81)
-player = WorldObject(mass=1, position=Position(1, 4.5), mesh=Circle(radius=0.5), rotation=0, restitution=0.5, color='#bc87a5')
-finish = WorldObject(mass=0, position=Position(3, 10), mesh=Rectangle(width=1, height=1), rotation=0, restitution=0.5, color='#00ff00')
+player = WorldObject(mass=1, position=Position(1, 4.5), mesh=Circle(radius=0.5), rotation=0, restitution=0.5, color=(0,0,0))
+finish = WorldObject(mass=0, position=Position(3, 10), mesh=Rectangle(width=1, height=1), rotation=0, restitution=0.5, color=(0, 255, 0))
 
 def drawObject(object: WorldObject, screen: pygame.Surface):
     screenWidth = getScreenWidth()
@@ -58,7 +58,7 @@ def generateFrame(screen: pygame.Surface, world: World):
 
 def openMainMenu(screen: pygame.Surface, clock: pygame.time.Clock):
     global level
-    level = mainMenu(screen, clock)
+    level = mainMenu(screen, clock, player)
     buildLevel(level)
 
 def checkEvents(events: list[pygame.event.Event] ,player: WorldObject):
@@ -88,7 +88,8 @@ def buildLevel(level: int):
     global player
     global finish
 
-    player = WorldObject(mass=1, position=Position(1, 4.5), mesh=Circle(radius=0.5), rotation=0, restitution=0.5, color='#bc87a5')
+    color = player.color
+    player = WorldObject(mass=1, position=Position(1, 4.5), mesh=Circle(radius=0.5), rotation=0, restitution=0.5, color=color)
     finish = copy.deepcopy(levels[level][1])
 
     world.objects = []

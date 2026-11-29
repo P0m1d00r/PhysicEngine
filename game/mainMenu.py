@@ -1,12 +1,13 @@
-from .menuUtils import Button, Stat, LevelMiniature, screenMiddleX, checkMenuEvents, checkMenuHover, drawMenu
-from functools import partial
-from .config import getMenuScale, getScreenWidth, getFontLevelLabel
-from game.levels import levels
+from .menuLayouts import getMainLayout, getSettingsMenuLayout, getGameSelectorLayout
+from .menuUtils import checkMenuEvents, checkMenuHover, drawMenu
+from .config import getMenuScale, getFontLevelLabel, setMenuScaleMultiplier, getMenuScaleMultiplier
+from engine.classes import WorldObject
 import pygame
 import sys
 
-
+playerObj: WorldObject
 openSettings = False
+quitSettings = False
 openGameSelector = False
 quitGameSelector = False
 startGame = False
@@ -34,6 +35,16 @@ def checkGameSelectorEvents(events: list[pygame.event.Event]):
             if event.key == pygame.K_ESCAPE:
                 quitGameSelector = True
 
+def checkSettingsEvents(events: list[pygame.event.Event]):
+    global quitSettings
+    for event in events:
+        if event.type == pygame.QUIT:
+            pygame.quit()
+            sys.exit()
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_ESCAPE:
+                quitSettings = True
+
 def leaveGame():
     global quitGame
     quitGame = True
@@ -46,6 +57,24 @@ def startGameSettings():
     global openSettings
     openSettings = True
 
+def addMenuScaleMultiplier():
+    scaleMultiplier = getMenuScaleMultiplier()
+    if scaleMultiplier < 2:
+        scaleMultiplier += 0.1
+        scaleMultiplier = round(scaleMultiplier, 1)
+    setMenuScaleMultiplier(scaleMultiplier)
+
+def subMenuScaleMultiplier():
+    scaleMultiplier = getMenuScaleMultiplier()
+    if scaleMultiplier > 0.5:
+        scaleMultiplier -= 0.1
+        scaleMultiplier = round(scaleMultiplier, 1)
+    setMenuScaleMultiplier(scaleMultiplier)
+
+def getMenuScaleMultiplierStr():
+    scale = getMenuScaleMultiplier()
+    return str(scale)
+
 def startGameSelectorLevel(level: int):
     global levelNumber
     global quitGameSelector
@@ -54,23 +83,65 @@ def startGameSelectorLevel(level: int):
     quitGameSelector = True
     startGame = True
 
-def mainMenu(screen: pygame.Surface, clock: pygame.time.Clock):
+def getPlayerRedStr():
+    return str(playerObj.color[0])
+def getPlayerGreenStr():
+    return str(playerObj.color[1])
+def getPlayerBlueStr():
+    return str(playerObj.color[2])
+def addPlayerRed():
+    global playerObj
+    r, g, b = playerObj.color
+    if playerObj.color[0] <= 245:
+        playerObj.color = (r + 10, g, b)
+    else:
+        playerObj.color = (255, g, b)
+def subPlayerRed():
+    global playerObj
+    r, g, b = playerObj.color
+    if playerObj.color[0] >= 10:
+        playerObj.color = (r - 10, g, b)
+    else:
+        playerObj.color = (0, g, b)
+def addPlayerGreen():
+    global playerObj
+    r, g, b = playerObj.color
+    if playerObj.color[1] <= 245:
+        playerObj.color = (r, g + 10, b)
+    else:
+        playerObj.color = (r, 255, b)
+def subPlayerGreen():
+    global playerObj
+    r, g, b = playerObj.color
+    if playerObj.color[1] >= 10:
+        playerObj.color = (r, g - 10, b)
+    else:
+        playerObj.color= (r, 0, b)
+def addPlayerBlue():
+    global playerObj
+    r, g, b = playerObj.color
+    if playerObj.color[2] <= 245:
+        playerObj.color = (r, g, b + 10)
+    else:
+        playerObj.color = (r, g, 255)
+def subPlayerBlue():
+    global playerObj
+    r, g, b = playerObj.color
+    if playerObj.color[2] >= 10:
+        playerObj.color = (r, g, b - 10)
+    else:
+        playerObj.color = (r, g, 0)
+
+
+def mainMenu(screen: pygame.Surface, clock: pygame.time.Clock, player: WorldObject):
     global openSettings
     global openGameSelector
     global quitGame
     global levelNumber
     global quitGameSelector
     global startGame
-
-    MAIN_LAYOUT: tuple[list[Button], list[Stat], list[LevelMiniature]] = (
-        [
-            Button('Start Game', int(screenMiddleX(8)), 7, 8, 1, startGameSelevtor),
-            Button('Settings', int(screenMiddleX(8)), 9, 8, 1, startGameSettings),
-            Button('Quit', int(screenMiddleX(8)), 11, 8, 1, leaveGame),
-        ],
-        [],
-        []
-    )
+    global playerObj
+    playerObj = player
 
     while True:
         clock.tick(60)
@@ -91,45 +162,49 @@ def mainMenu(screen: pygame.Surface, clock: pygame.time.Clock):
             return levelNumber
 
         #check hover
-        checkMenuHover(MAIN_LAYOUT)
+
+        menuLayout = getMainLayout()
+        checkMenuHover(menuLayout)
 
         #draw menu
         screen.fill('#353540')
-        drawMenu(screen, MAIN_LAYOUT)
+        drawMenu(screen, menuLayout)
         pygame.display.flip()
 
         #events etc.
         events = pygame.event.get()
-        checkMainEvents(events)
-        checkMenuEvents(events, MAIN_LAYOUT)
-
-
+        checkSettingsEvents(events)
+        checkMenuEvents(events, menuLayout)
 
 def settingsMenu(screen: pygame.Surface, clock: pygame.time.Clock):
-    screen.fill((0,255,0))
-    pygame.display.flip()
+    global quitSettings
+    quitSettings = False
+
     while True:
         clock.tick(60)
-        events = pygame.event.get()
-        checkMainEvents(events)
 
+        if quitSettings:
+            quitSettings = False
+            return
+
+        settingsLayout = getSettingsMenuLayout()
+
+        # draw menu
+        checkMenuHover(settingsLayout)
+        screen.fill('#353540')
+        drawMenu(screen, settingsLayout)
+        pygame.display.flip()
+
+        # events
+        events = pygame.event.get()
+        checkSettingsEvents(events)
+        checkMenuEvents(events, settingsLayout)
 
 def gameSelectorMenu(screen: pygame.Surface, clock: pygame.time.Clock):
     global quitGameSelector
     quitGameSelector = False
 
-    GAME_SELECTION_LAYOUT: tuple[list[Button], list[Stat], list[LevelMiniature]] = (
-        [],
-        [],
-        []
-    )
 
-    offset = getScreenWidth() / 4 / getMenuScale()
-
-    for i in range(len(levels)):
-        x = screenMiddleX(9) + (-offset if i % 2 == 0 else offset)
-        y = 2 + 6 * (i // 2)
-        GAME_SELECTION_LAYOUT[2].append(LevelMiniature(x, y, 9, levels[i], partial(startGameSelectorLevel, i)))
 
     while True:
         clock.tick(60)
@@ -138,20 +213,22 @@ def gameSelectorMenu(screen: pygame.Surface, clock: pygame.time.Clock):
             quitGameSelector = False
             return
 
+        gameSelectorLayout = getGameSelectorLayout()
+
         # draw menu
         screen.fill('#353540')
         fontLevelLabel = getFontLevelLabel()
-        for i in range(len(GAME_SELECTION_LAYOUT[2])):
-            lvl = GAME_SELECTION_LAYOUT[2][i]
+        for i in range(len(gameSelectorLayout[2])):
+            lvl = gameSelectorLayout[2][i]
             text = f'LEVEL {i + 1}'
             label = fontLevelLabel.render(text, True, (255, 255, 255))
             menuScale = getMenuScale()
             labelRect = label.get_rect(center=(lvl.x * menuScale + label.get_width() / 2, lvl.y * menuScale - (label.get_height() / 2)))
             screen.blit(label, labelRect)
-        drawMenu(screen, GAME_SELECTION_LAYOUT)
+        drawMenu(screen, gameSelectorLayout)
         pygame.display.flip()
 
         # events
         events = pygame.event.get()
-        checkMenuEvents(events, GAME_SELECTION_LAYOUT)
+        checkMenuEvents(events, gameSelectorLayout)
         checkGameSelectorEvents(events)

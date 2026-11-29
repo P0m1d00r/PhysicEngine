@@ -71,3 +71,8 @@ so I will probably change them in nearest future... but as for now I need to go 
 
 Today I was working on main menu... for now I manage to create main screen and level selector...
 tbh I don't really know what else I can write about that... it works
+
+### 29.11.2026 Day 11:
+
+Today I was working on settings menu and fullscreen mode... it required from me some code refactoring like changing config structure...
+I still don't like settings menu layout, so I will probably be working on that in near future

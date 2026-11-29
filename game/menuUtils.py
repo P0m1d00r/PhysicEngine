@@ -1,4 +1,4 @@
-from .config import getMenuScale, getScreenWidth, MAP_WIDTH, MAP_HEIGHT, getFontButton, getFontStat
+from .config import getMenuScale, getScreenWidth, MAP_WIDTH, MAP_HEIGHT, getFontButton, getFontStat, getScreenHeight
 from collections.abc import Callable
 from engine.classes import WorldObject
 from engine.collisions import getRectangleCorners
@@ -8,9 +8,13 @@ from typing import Literal
 pygame.font.init()
 
 
-def screenMiddleX(width: int):
+def screenMiddleX(width: float):
     screenWidth = getScreenWidth()
     return (screenWidth / 2 / getMenuScale()) - (width / 2)
+
+def screenMiddleY(height: float):
+    screenHeight = getScreenHeight()
+    return (screenHeight / 2 / getMenuScale()) - (height / 2)
 
 class Button:
     def __init__(self, text: str, x: int, y: int, width: int, height: int, action: Callable[[], None]):

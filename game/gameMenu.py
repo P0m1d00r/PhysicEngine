@@ -1,4 +1,6 @@
 import pygame
+
+from .menuLayouts import getGameMenuLayout
 from .menuUtils import Button, Stat, LevelMiniature, screenMiddleX, checkMenuEvents, checkMenuHover, drawMenu
 from engine.classes import Rectangle, Circle, WorldObject
 
@@ -81,20 +83,7 @@ def openGameMenu(screen: pygame.Surface, player: WorldObject, clock: pygame.time
     playerObj = player
     menuActions = []
 
-    # [0] -> Buttons, [1] -> Stats
-    MENU_LAYOUT: tuple[list[Button], list[Stat], list[LevelMiniature]] = (
-        [
-            Button('Continue', int(screenMiddleX(8)), 8, 8, 1, closeMenu),
-            Button('Restart', int(screenMiddleX(8)), 10, 8, 1, restartGame),
-            Button('Quit', int(screenMiddleX(8)), 12, 8, 1, openMainMenu)
-        ],
-        [
-            Stat('Mass', getMass, int(screenMiddleX(3) - 5), 2, addPlayerMass, subPlayerMass),
-            Stat('Restitution', getRestitution, int(screenMiddleX(3)), 2, addPlayerRestitution, subPlayerRestitution),
-            Stat('Mesh', getPlayerMesh, int(screenMiddleX(3) + 5), 2, switchPlayerMesh, switchPlayerMesh),
-        ],
-        []
-    )
+    menuLayout = getGameMenuLayout()
 
     while True:
         clock.tick(60)
@@ -103,15 +92,15 @@ def openGameMenu(screen: pygame.Surface, player: WorldObject, clock: pygame.time
             leftMenu = False
             return menuActions
 
-        checkMenuHover(MENU_LAYOUT)
+        checkMenuHover(menuLayout)
 
         # screen etc.
         screen.fill('#353540')
 
-        drawMenu(screen, MENU_LAYOUT)
+        drawMenu(screen, menuLayout)
         pygame.display.flip()
 
         # actions etc.
         events = pygame.event.get()
-        checkMenuEvents(events, MENU_LAYOUT)
+        checkMenuEvents(events, menuLayout)
         checkEvents(events)

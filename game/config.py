@@ -1,4 +1,5 @@
 import pygame
+from engine.classes import WorldObject, Position, Rectangle, Circle
 
 pygame.font.init()
 
@@ -13,6 +14,7 @@ fontLevelLabel: pygame.font.Font = None
 fontButton: pygame.font.Font = None
 fontStat: pygame.font.Font = None
 
+player = WorldObject(mass=1, position=Position(1, 4.5), mesh=Circle(radius=0.5), rotation=0, restitution=0.5, color='#bc87a5')
 
 def getScreenWidth():
     return screen_width
@@ -22,16 +24,21 @@ def setScreenWidth(value: int):
     screen_width = value
     scale = value / 48
     reloadFonts()
+    from .menuLayouts import (reloadLayouts)
+    reloadLayouts()
 def getScreenHeight():
     return screen_height
 def setScreenHeight(value: int):
     global screen_height
     screen_height = value
-
+def getMenuScaleMultiplier():
+    return menuScaleMultiplier
 def setMenuScaleMultiplier(value: int):
     global menuScaleMultiplier
     menuScaleMultiplier = value
     reloadFonts()
+    from .menuLayouts import (reloadLayouts)
+    reloadLayouts()
 def getMenuScale():
     return menuScaleMultiplier * scale
 def getScale():

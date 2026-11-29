@@ -1,0 +1,66 @@
+from .levels import levels
+from .menuUtils import Button, Stat, LevelMiniature, screenMiddleX, screenMiddleY
+from .config import getScreenWidth, getScreenHeight, getMenuScale, MAP_WIDTH, MAP_HEIGHT, getScale, getMenuScaleMultiplier
+from functools import partial
+
+mainLayout: tuple[list[Button], list[Stat], list[LevelMiniature]] = ([], [], [])
+settingsMenuLayout: tuple[list[Button], list[Stat], list[LevelMiniature]] = ([], [], [])
+gameMenuLayout: tuple[list[Button], list[Stat], list[LevelMiniature]] = ([], [], [])
+gameSelectorLayout: tuple[list[Button], list[Stat], list[LevelMiniature]] = ([], [], [])
+
+def reloadLayouts():
+    from .mainMenu import (startGameSelevtor, startGameSettings, leaveGame, getMenuScaleMultiplierStr, addMenuScaleMultiplier, subMenuScaleMultiplier, startGameSelectorLevel, addPlayerRed, addPlayerGreen, addPlayerBlue, subPlayerRed, subPlayerGreen, subPlayerBlue, getPlayerRedStr, getPlayerGreenStr, getPlayerBlueStr)
+    from .gameMenu import (closeMenu, restartGame, openMainMenu, getMass, getRestitution, getPlayerMesh, addPlayerMass, subPlayerMass, addPlayerRestitution, subPlayerRestitution, switchPlayerMesh)
+    global mainLayout, settingsMenuLayout, gameMenuLayout, gameSelectorLayout
+    mainLayout = (
+            [
+                Button('Start Game', screenMiddleX(8), screenMiddleY(1) - 2, 8, 1, startGameSelevtor),
+                Button('Settings', screenMiddleX(8), screenMiddleY(1), 8, 1, startGameSettings),
+                Button('Quit', screenMiddleX(8), screenMiddleY(1) + 2, 8, 1, leaveGame),
+            ],
+            [],
+            []
+        )
+
+    settingsMenuLayout = (
+            [],
+            [
+                Stat('Menu Scale', getMenuScaleMultiplierStr, screenMiddleX(3), screenMiddleY(1), addMenuScaleMultiplier, subMenuScaleMultiplier),
+                Stat('Player Red', getPlayerRedStr, screenMiddleX(3) - 5, screenMiddleY(1) - 5, addPlayerRed, subPlayerRed),
+                Stat('Player Green', getPlayerGreenStr, screenMiddleX(3), screenMiddleY(1) - 5, addPlayerGreen, subPlayerGreen),
+                Stat('Player Blue', getPlayerBlueStr, screenMiddleX(3) + 5, screenMiddleY(1) - 5, addPlayerBlue, subPlayerBlue)
+            ],
+            []
+        )
+
+    gameMenuLayout = (
+            [
+                Button('Continue', screenMiddleX(8), screenMiddleY(1) + 1, 8, 1, closeMenu),
+                Button('Restart', screenMiddleX(8), screenMiddleY(1) + 3, 8, 1, restartGame),
+                Button('Quit', screenMiddleX(8), screenMiddleY(1) + 5, 8, 1, openMainMenu)
+            ],
+            [
+                Stat('Mass', getMass, screenMiddleX(3) - 5, screenMiddleY(1) - 4, addPlayerMass, subPlayerMass),
+                Stat('Restitution', getRestitution, screenMiddleX(3), screenMiddleY(1) - 4, addPlayerRestitution, subPlayerRestitution),
+                Stat('Mesh', getPlayerMesh, screenMiddleX(3) + 5, screenMiddleY(1) - 4, switchPlayerMesh, switchPlayerMesh),
+            ],
+            []
+        )
+
+    gameSelectorLayout = ([], [], [])
+
+    offset = 5
+    for i in range(len(levels)):
+        screenH = getScreenHeight() / getMenuScale()
+        x = screenMiddleX(9) + (-offset if i % 2 == 0 else offset)
+        y = screenMiddleY(9 * MAP_HEIGHT / MAP_WIDTH) - 3 + (i // 2) * 6
+        gameSelectorLayout[2].append(LevelMiniature(x, y, 9, levels[i], partial(startGameSelectorLevel, i)))
+
+def getMainLayout() -> tuple[list[Button], list[Stat], list[LevelMiniature]]:
+    return mainLayout
+def getSettingsMenuLayout() -> tuple[list[Button], list[Stat], list[LevelMiniature]]:
+    return settingsMenuLayout
+def getGameMenuLayout() -> tuple[list[Button], list[Stat], list[LevelMiniature]]:
+    return gameMenuLayout
+def getGameSelectorLayout() -> tuple[list[Button], list[Stat], list[LevelMiniature]]:
+    return gameSelectorLayout
