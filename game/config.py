@@ -13,8 +13,9 @@ menuScaleMultiplier = 2
 fontLevelLabel: pygame.font.Font = None
 fontButton: pygame.font.Font = None
 fontStat: pygame.font.Font = None
+fontHeading: pygame.font.Font = None
 
-player = WorldObject(mass=1, position=Position(1, 4.5), mesh=Circle(radius=0.5), rotation=0, restitution=0.5, color='#bc87a5')
+player = WorldObject(mass=1, position=Position(1, 4.5), mesh=Circle(radius=0.5), rotation=0, restitution=0.5, color=(0,0,0))
 
 def getScreenWidth():
     return screen_width
@@ -56,10 +57,13 @@ def getFontButton():
     return fontButton
 def getFontStat():
     return fontStat
+def getFontHeading():
+    return fontHeading
 def reloadFonts():
-    global fontLevelLabel, fontButton, fontStat
+    global fontLevelLabel, fontButton, fontStat, fontHeading
     fontLevelLabel = pygame.font.SysFont('Arial', int(32 * menuScaleMultiplier * scale / 40))
     fontButton = pygame.font.SysFont('Arial', int(24 * menuScaleMultiplier * scale / 40))
     fontStat = pygame.font.SysFont('Arial', int(18 * menuScaleMultiplier * scale / 40))
+    fontHeading = pygame.font.SysFont('Arial', int(96 * menuScaleMultiplier * scale / 40))
 
 reloadFonts()

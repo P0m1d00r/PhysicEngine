@@ -1,5 +1,6 @@
 from dataclasses import dataclass, field
 from typing import Literal
+from collections.abc import Callable
 
 @dataclass
 class Circle:

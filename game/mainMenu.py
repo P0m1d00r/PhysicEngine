@@ -1,7 +1,9 @@
 from .menuLayouts import getMainLayout, getSettingsMenuLayout, getGameSelectorLayout
-from .menuUtils import checkMenuEvents, checkMenuHover, drawMenu
-from .config import getMenuScale, getFontLevelLabel, setMenuScaleMultiplier, getMenuScaleMultiplier
+from .menuUtils import checkMenuEvents, checkMenuHover, drawMenu, screenMiddleX, screenMiddleY
+from .config import getMenuScale, getFontLevelLabel, setMenuScaleMultiplier, getMenuScaleMultiplier, getFontHeading, \
+    getScreenWidth
 from engine.classes import WorldObject
+from .levels import getCurrentPalette
 import pygame
 import sys
 
@@ -82,6 +84,9 @@ def startGameSelectorLevel(level: int):
     levelNumber = level
     quitGameSelector = True
     startGame = True
+
+def getCurrentPaletteName():
+    return getCurrentPalette().name
 
 def getPlayerRedStr():
     return str(playerObj.color[0])
@@ -169,6 +174,10 @@ def mainMenu(screen: pygame.Surface, clock: pygame.time.Clock, player: WorldObje
         #draw menu
         screen.fill('#353540')
         drawMenu(screen, menuLayout)
+        headingFont = getFontHeading()
+        label = headingFont.render('Physic Engine', True, '#ffffff')
+        labelRect = label.get_rect(center=(getScreenWidth() / 2, 4 * getMenuScale() + headingFont.get_height() / 2))
+        screen.blit(label, labelRect)
         pygame.display.flip()
 
         #events etc.
@@ -193,6 +202,18 @@ def settingsMenu(screen: pygame.Surface, clock: pygame.time.Clock):
         checkMenuHover(settingsLayout)
         screen.fill('#353540')
         drawMenu(screen, settingsLayout)
+        labelFont = getFontLevelLabel()
+        colorLabel = labelFont.render('Player Color:', True, '#ffffff')
+        colorLabelRect = colorLabel.get_rect(center=((screenMiddleX(3) - 5) * getMenuScale() + colorLabel.get_width() / 2 , (screenMiddleY(1) - 5) * getMenuScale() - colorLabel.get_height() / 2))
+        sizeLabel = labelFont.render('Size:', True, '#ffffff')
+        sizeLabelRect = sizeLabel.get_rect(center=((screenMiddleX(3)) * getMenuScale() + sizeLabel.get_width() / 2 , (screenMiddleY(1) - 0.5) * getMenuScale() - sizeLabel.get_height() / 2))
+        themeLabel = labelFont.render('Theme:', True, '#ffffff')
+        themeLabelRect = themeLabel.get_rect(center=((screenMiddleX(3) - 5) * getMenuScale() + themeLabel.get_width() / 2, (screenMiddleY(1) - 0.5) * getMenuScale() - themeLabel.get_height() / 2))
+
+        screen.blit(colorLabel, colorLabelRect)
+        screen.blit(sizeLabel, sizeLabelRect)
+        screen.blit(themeLabel, themeLabelRect)
+
         pygame.display.flip()
 
         # events

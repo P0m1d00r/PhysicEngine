@@ -3,7 +3,7 @@ from engine.classes import WorldObject, Circle, Rectangle, Position
 from engine.collisions import getRectangleCorners, checkColision
 from game.config import getMapWidth, getMapHeight, getScale, getScreenWidth, getScreenHeight, setScreenWidth, setScreenHeight, setMenuScaleMultiplier
 from game.gameMenu import openGameMenu
-from game.levels import levels
+from game.levels import getLevels
 from game.mainMenu import mainMenu
 
 import pygame
@@ -19,6 +19,8 @@ level = 0
 world = World(gravity=9.81)
 player = WorldObject(mass=1, position=Position(1, 4.5), mesh=Circle(radius=0.5), rotation=0, restitution=0.5, color=(0,0,0))
 finish = WorldObject(mass=0, position=Position(3, 10), mesh=Rectangle(width=1, height=1), rotation=0, restitution=0.5, color=(0, 255, 0))
+
+levelsNumber = len(getLevels())
 
 def drawObject(object: WorldObject, screen: pygame.Surface):
     screenWidth = getScreenWidth()
@@ -87,6 +89,7 @@ def buildLevel(level: int):
     global world
     global player
     global finish
+    levels = getLevels()
 
     color = player.color
     player = WorldObject(mass=1, position=Position(1, 4.5), mesh=Circle(radius=0.5), rotation=0, restitution=0.5, color=color)
@@ -105,6 +108,7 @@ def game(screen: pygame.Surface, clock: pygame.time.Clock):
     global player
     global level
     global menuActions
+    global levelsNumber
 
     buildLevel(level)
 
@@ -137,7 +141,7 @@ def game(screen: pygame.Surface, clock: pygame.time.Clock):
         # win condition
         if checkColision(player, finish):
             level += 1
-            if level < len(levels):
+            if level < levelsNumber:
                 buildLevel(level)
             else:
                 level = 0
