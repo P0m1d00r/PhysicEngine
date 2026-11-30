@@ -11,7 +11,7 @@ import threading
 import sys
 import copy
 
-jumpingCooldown = False
+jumpingCooldown: int = 0
 activateMenu = False
 menuActions = []
 
@@ -43,10 +43,6 @@ def drawObject(object: WorldObject, screen: pygame.Surface):
         radius = object.mesh.radius * scale
         pygame.draw.circle(screen, object.color, position, radius)
 
-def resetJumpCooldown():
-    global jumpingCooldown
-    jumpingCooldown = False
-#TODO: fix jump cooldown resets on menu open (inf jump possible)
 def generateFrame(screen: pygame.Surface, world: World):
     background = getCurrentPaletteColor('background')
     screen.fill(background)
@@ -68,9 +64,8 @@ def checkEvents(events: list[pygame.event.Event] ,player: WorldObject):
             pygame.quit()
             sys.exit()
         if event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_SPACE and jumpingCooldown == False:
-                jumpingCooldown = True
-                threading.Timer(1, resetJumpCooldown).start()
+            if event.key == pygame.K_SPACE and jumpingCooldown <= 0:
+                jumpingCooldown = 1000
                 player.addForce(0, 400)
             if event.key == pygame.K_ESCAPE:
                 activateMenu = True
@@ -105,11 +100,15 @@ def game(screen: pygame.Surface, clock: pygame.time.Clock):
     global level
     global menuActions
     global levelsNumber
+    global jumpingCooldown
 
     buildLevel(level)
 
     # event loop
     while True:
+        time = clock.tick(60)
+        jumpingCooldown -= time
+
         # actions
         events = pygame.event.get()
         checkEvents(events, player)
@@ -131,9 +130,7 @@ def game(screen: pygame.Surface, clock: pygame.time.Clock):
             generateFrame(screen, world)
 
         # updateing objecs state
-        time = clock.tick(60) / 1000
-        world.update(time)
-
+        world.update(time / 1000)
         # win condition
         if checkColision(player, finish):
             level += 1
