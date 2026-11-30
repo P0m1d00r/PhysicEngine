@@ -15,8 +15,6 @@ fontButton: pygame.font.Font = None
 fontStat: pygame.font.Font = None
 fontHeading: pygame.font.Font = None
 
-player = WorldObject(mass=1, position=Position(1, 4.5), mesh=Circle(radius=0.5), rotation=0, restitution=0.5, color=(0,0,0))
-
 def getScreenWidth():
     return screen_width
 def setScreenWidth(value: int):

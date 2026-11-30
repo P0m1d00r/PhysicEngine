@@ -1,7 +1,7 @@
 from .menuLayouts import getMainLayout, getSettingsMenuLayout, getGameSelectorLayout
 from .menuUtils import checkMenuEvents, checkMenuHover, drawMenu, screenMiddleX, screenMiddleY
 from .config import getMenuScale, getFontLevelLabel, setMenuScaleMultiplier, getMenuScaleMultiplier, getFontHeading, \
-    getScreenWidth
+    getScreenWidth, getScreenHeight
 from engine.classes import WorldObject
 from .levels import getCurrentPalette
 import pygame
@@ -157,7 +157,7 @@ def mainMenu(screen: pygame.Surface, clock: pygame.time.Clock, player: WorldObje
             sys.exit()
         elif openSettings:
             openSettings = False
-            settingsMenu(screen, clock)
+            settingsMenu(screen, clock, player)
         elif openGameSelector:
             openGameSelector = False
             gameSelectorMenu(screen, clock)
@@ -176,7 +176,7 @@ def mainMenu(screen: pygame.Surface, clock: pygame.time.Clock, player: WorldObje
         drawMenu(screen, menuLayout)
         headingFont = getFontHeading()
         label = headingFont.render('Physic Engine', True, '#ffffff')
-        labelRect = label.get_rect(center=(getScreenWidth() / 2, 4 * getMenuScale() + headingFont.get_height() / 2))
+        labelRect = label.get_rect(center=(getScreenWidth() / 2, (getScreenHeight() / 2) - 1 * getMenuScale() - headingFont.get_height() / 2))
         screen.blit(label, labelRect)
         pygame.display.flip()
 
@@ -185,7 +185,7 @@ def mainMenu(screen: pygame.Surface, clock: pygame.time.Clock, player: WorldObje
         checkSettingsEvents(events)
         checkMenuEvents(events, menuLayout)
 
-def settingsMenu(screen: pygame.Surface, clock: pygame.time.Clock):
+def settingsMenu(screen: pygame.Surface, clock: pygame.time.Clock, player: WorldObject):
     global quitSettings
     quitSettings = False
 
@@ -214,6 +214,13 @@ def settingsMenu(screen: pygame.Surface, clock: pygame.time.Clock):
         screen.blit(sizeLabel, sizeLabelRect)
         screen.blit(themeLabel, themeLabelRect)
 
+        palette = getCurrentPalette()
+        pygame.draw.rect(screen, palette.background, ((screenMiddleX(3) + 5) * getMenuScale(), screenMiddleY(1) * getMenuScale(), 1 * getMenuScale(), 1 * getMenuScale()))
+        pygame.draw.rect(screen, palette.floor, ((screenMiddleX(3) + 5) * getMenuScale() + 1.2 * getMenuScale(), screenMiddleY(1) * getMenuScale() , 1 * getMenuScale(), 1 * getMenuScale()))
+        pygame.draw.rect(screen, palette.walls, ((screenMiddleX(3) + 5) * getMenuScale() + 2.4 * getMenuScale(), screenMiddleY(1) * getMenuScale(), 1 * getMenuScale(), 1 * getMenuScale()))
+        pygame.draw.rect(screen, palette.jumps, ((screenMiddleX(3) + 5) * getMenuScale(), screenMiddleY(1) * getMenuScale() + 1.2 * getMenuScale(), 1 * getMenuScale(), 1 * getMenuScale()))
+        pygame.draw.rect(screen, palette.heavy, ((screenMiddleX(3) + 5) * getMenuScale() + 1.2 * getMenuScale(), screenMiddleY(1) * getMenuScale() + 1.2 * getMenuScale(), 1 * getMenuScale(), 1 * getMenuScale()))
+        pygame.draw.rect(screen, player.color, ((screenMiddleX(3) + 5) * getMenuScale() + 2.4 * getMenuScale(), screenMiddleY(1) * getMenuScale() + 1.2 * getMenuScale(), 1 * getMenuScale(), 1 * getMenuScale()))
         pygame.display.flip()
 
         # events
@@ -224,8 +231,6 @@ def settingsMenu(screen: pygame.Surface, clock: pygame.time.Clock):
 def gameSelectorMenu(screen: pygame.Surface, clock: pygame.time.Clock):
     global quitGameSelector
     quitGameSelector = False
-
-
 
     while True:
         clock.tick(60)

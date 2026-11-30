@@ -5,6 +5,8 @@ from engine.collisions import getRectangleCorners
 import pygame
 from typing import Literal
 
+from .levels import getCurrentPaletteColor
+
 pygame.font.init()
 
 
@@ -158,7 +160,8 @@ class LevelMiniature:
 
         objects = self.getObjects()
 
-        pygame.draw.rect(screen, '#dddddd', (x, y, width, height))
+        background = getCurrentPaletteColor('background')
+        pygame.draw.rect(screen, background, (x, y, width, height))
         for obj in objects:
             if obj[0] == 'rectangle':
                 pygame.draw.polygon(screen, obj[1], obj[2])

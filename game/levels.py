@@ -14,22 +14,22 @@ class colorPalette:
     walls: tuple[int, int, int]
     jumps: tuple[int, int, int]
     heavy: tuple[int, int, int]
+    background: tuple[int, int, int]
 
 palettes: list[colorPalette] = []
-palettes.append(colorPalette(name='ocean', floor=(28, 52, 74), walls=(120, 170, 200), jumps=(90, 220, 190), heavy=(240, 160, 80)))
-palettes.append(colorPalette(name='forest', floor=(52, 40, 30), walls=(96, 130, 80), jumps=(200, 220, 90), heavy=(170, 110, 70)))
-palettes.append(colorPalette(name='sunset', floor=(70, 35, 50), walls=(240, 150, 110), jumps=(255, 210, 90), heavy=(150, 90, 170)))
-palettes.append(colorPalette(name='neon', floor=(20, 20, 30), walls=(70, 70, 110), jumps=(255, 0, 170), heavy=(0, 200, 255)))
-palettes.append(colorPalette(name='mono', floor=(35, 35, 35), walls=(170, 170, 170), jumps=(235, 235, 235), heavy=(100, 100, 100)))
-palettes.append(colorPalette(name='desert', floor=(120, 90, 55), walls=(220, 190, 140), jumps=(210, 120, 60), heavy=(110, 140, 160)))
-palettes.append(colorPalette(name='candy', floor=(110, 70, 110), walls=(250, 200, 220), jumps=(160, 230, 210), heavy=(180, 160, 250)))
-palettes.append(colorPalette(name='lava', floor=(40, 20, 20), walls=(110, 60, 50), jumps=(255, 140, 0), heavy=(200, 40, 40)))
-#TODO: add background color to palettes
+palettes.append(colorPalette(name='default', floor=(77, 63, 56), walls=(189, 170, 151), jumps=(139, 145, 80), heavy=(136, 136, 221), background=(100, 100, 100)))
+palettes.append(colorPalette(name='ocean', floor=(28, 52, 74), walls=(120, 170, 200), jumps=(90, 220, 190), heavy=(240, 160, 80), background=(210, 235, 245)))
+palettes.append(colorPalette(name='forest', floor=(52, 40, 30), walls=(96, 130, 80), jumps=(200, 220, 90), heavy=(170, 110, 70), background=(175, 205, 220)))
+palettes.append(colorPalette(name='sunset', floor=(70, 35, 50), walls=(240, 150, 110), jumps=(255, 210, 90), heavy=(150, 90, 170), background=(36, 20, 46)))
+palettes.append(colorPalette(name='neon', floor=(20, 20, 30), walls=(70, 70, 110), jumps=(255, 0, 170), heavy=(0, 200, 255), background=(8, 6, 16)))
+palettes.append(colorPalette(name='mono', floor=(35, 35, 35), walls=(170, 170, 170), jumps=(235, 235, 235), heavy=(100, 100, 100), background=(15, 15, 15)))
+palettes.append(colorPalette(name='candy', floor=(110, 70, 110), walls=(250, 200, 220), jumps=(160, 230, 210), heavy=(180, 160, 250), background=(255, 245, 225)))
+palettes.append(colorPalette(name='lava', floor=(40, 20, 20), walls=(110, 60, 50), jumps=(255, 140, 0), heavy=(200, 40, 40), background=(18, 8, 8)))
 
 def getCurrentPalette():
     return palettes[currentPalette]
 
-def getCurrentPaletteColor(type: Literal['floor', 'walls', 'jumps', 'heavy']):
+def getCurrentPaletteColor(type: Literal['floor', 'walls', 'jumps', 'heavy', 'background']) -> tuple[int, int, int]:
     if type == 'floor':
         return palettes[currentPalette].floor
     elif type == 'walls':
@@ -38,6 +38,10 @@ def getCurrentPaletteColor(type: Literal['floor', 'walls', 'jumps', 'heavy']):
         return palettes[currentPalette].jumps
     elif type == 'heavy':
         return palettes[currentPalette].heavy
+    elif type == 'background':
+        return palettes[currentPalette].background
+    else:
+        return (0,0,0)
 
 def nextPalette():
     global currentPalette
