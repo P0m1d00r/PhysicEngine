@@ -175,7 +175,7 @@ def mainMenu(screen: pygame.Surface, clock: pygame.time.Clock, player: WorldObje
         screen.fill('#353540')
         drawMenu(screen, menuLayout)
         headingFont = getFontHeading()
-        label = headingFont.render('Physic Engine', True, '#ffffff')
+        label = headingFont.render('Physic Engine', False, '#ffffff')
         labelRect = label.get_rect(center=(getScreenWidth() / 2, (getScreenHeight() / 2) - 1 * getMenuScale() - headingFont.get_height() / 2))
         screen.blit(label, labelRect)
         pygame.display.flip()
@@ -203,11 +203,11 @@ def settingsMenu(screen: pygame.Surface, clock: pygame.time.Clock, player: World
         screen.fill('#353540')
         drawMenu(screen, settingsLayout)
         labelFont = getFontLevelLabel()
-        colorLabel = labelFont.render('Player Color:', True, '#ffffff')
+        colorLabel = labelFont.render('Color:', False, '#ffffff')
         colorLabelRect = colorLabel.get_rect(center=((screenMiddleX(3) - 5) * getMenuScale() + colorLabel.get_width() / 2 , (screenMiddleY(1) - 5) * getMenuScale() - colorLabel.get_height() / 2))
-        sizeLabel = labelFont.render('Size:', True, '#ffffff')
+        sizeLabel = labelFont.render('Size:', False, '#ffffff')
         sizeLabelRect = sizeLabel.get_rect(center=((screenMiddleX(3)) * getMenuScale() + sizeLabel.get_width() / 2 , (screenMiddleY(1) - 0.5) * getMenuScale() - sizeLabel.get_height() / 2))
-        themeLabel = labelFont.render('Theme:', True, '#ffffff')
+        themeLabel = labelFont.render('Theme:', False, '#ffffff')
         themeLabelRect = themeLabel.get_rect(center=((screenMiddleX(3) - 5) * getMenuScale() + themeLabel.get_width() / 2, (screenMiddleY(1) - 0.5) * getMenuScale() - themeLabel.get_height() / 2))
 
         screen.blit(colorLabel, colorLabelRect)
@@ -247,7 +247,7 @@ def gameSelectorMenu(screen: pygame.Surface, clock: pygame.time.Clock):
         for i in range(len(gameSelectorLayout[2])):
             lvl = gameSelectorLayout[2][i]
             text = f'LEVEL {i + 1}'
-            label = fontLevelLabel.render(text, True, (255, 255, 255))
+            label = fontLevelLabel.render(text, False, (255, 255, 255))
             menuScale = getMenuScale()
             labelRect = label.get_rect(center=(lvl.x * menuScale + label.get_width() / 2, lvl.y * menuScale - (label.get_height() / 2)))
             screen.blit(label, labelRect)

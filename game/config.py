@@ -1,5 +1,6 @@
 import pygame
 from engine.classes import WorldObject, Position, Rectangle, Circle
+from pathlib import Path
 
 pygame.font.init()
 
@@ -14,6 +15,10 @@ fontLevelLabel: pygame.font.Font = None
 fontButton: pygame.font.Font = None
 fontStat: pygame.font.Font = None
 fontHeading: pygame.font.Font = None
+
+fontsDir = Path(__file__).parent.parent / 'assets' / 'fonts'
+pixelFontDir = fontsDir / 'pixel' / 'Silkscreen-Regular.ttf'
+monoFontDir = fontsDir / 'mono' / 'RobotoMono-Medium.ttf'
 
 def getScreenWidth():
     return screen_width
@@ -59,9 +64,9 @@ def getFontHeading():
     return fontHeading
 def reloadFonts():
     global fontLevelLabel, fontButton, fontStat, fontHeading
-    fontLevelLabel = pygame.font.SysFont('Arial', int(32 * menuScaleMultiplier * scale / 40))
-    fontButton = pygame.font.SysFont('Arial', int(24 * menuScaleMultiplier * scale / 40))
-    fontStat = pygame.font.SysFont('Arial', int(18 * menuScaleMultiplier * scale / 40))
-    fontHeading = pygame.font.SysFont('Arial', int(96 * menuScaleMultiplier * scale / 40))
+    fontLevelLabel = pygame.font.Font(pixelFontDir, int(32 * menuScaleMultiplier * scale / 40))
+    fontButton = pygame.font.Font(monoFontDir, int(24 * menuScaleMultiplier * scale / 40))
+    fontStat = pygame.font.Font(monoFontDir, int(18 * menuScaleMultiplier * scale / 40))
+    fontHeading = pygame.font.Font(pixelFontDir, int(96 * menuScaleMultiplier * scale / 40))
 
 reloadFonts()

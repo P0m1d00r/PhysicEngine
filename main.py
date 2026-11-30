@@ -43,15 +43,10 @@ def drawObject(object: WorldObject, screen: pygame.Surface):
         radius = object.mesh.radius * scale
         pygame.draw.circle(screen, object.color, position, radius)
 
-
-
 def resetJumpCooldown():
     global jumpingCooldown
     jumpingCooldown = False
-
-
-
-
+#TODO: fix jump cooldown resets on menu open (inf jump possible)
 def generateFrame(screen: pygame.Surface, world: World):
     background = getCurrentPaletteColor('background')
     screen.fill(background)

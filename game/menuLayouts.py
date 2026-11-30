@@ -28,9 +28,9 @@ def reloadLayouts():
             [
                 Stat('Menu Scale', getMenuScaleMultiplierStr, screenMiddleX(3), screenMiddleY(1), addMenuScaleMultiplier, subMenuScaleMultiplier),
                 Stat('Palette', getCurrentPaletteName, screenMiddleX(3) - 5, screenMiddleY(1), nextPalette, previousPalette),
-                Stat('Player Red', getPlayerRedStr, screenMiddleX(3) - 5, screenMiddleY(1) - 4.5, addPlayerRed, subPlayerRed),
-                Stat('Player Green', getPlayerGreenStr, screenMiddleX(3), screenMiddleY(1) - 4.5, addPlayerGreen, subPlayerGreen),
-                Stat('Player Blue', getPlayerBlueStr, screenMiddleX(3) + 5, screenMiddleY(1) - 4.5, addPlayerBlue, subPlayerBlue)
+                Stat('Red', getPlayerRedStr, screenMiddleX(3) - 5, screenMiddleY(1) - 4.5, addPlayerRed, subPlayerRed),
+                Stat('Green', getPlayerGreenStr, screenMiddleX(3), screenMiddleY(1) - 4.5, addPlayerGreen, subPlayerGreen),
+                Stat('Blue', getPlayerBlueStr, screenMiddleX(3) + 5, screenMiddleY(1) - 4.5, addPlayerBlue, subPlayerBlue)
             ],
             []
         )
