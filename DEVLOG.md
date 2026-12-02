@@ -79,3 +79,8 @@ I still don't like settings menu layout, so I will probably be working on that i
 
 ### 30.11.2026 Day 12:
 Ok... at 30 i was mostly working on overall look of the game (colors, fonts etc.)
+
+### 1.12.2026 Day 13:
+Today I've added timer and win screen... rest of the time I spent building game and makeing release on GH
+I think that I finally end that project... I am really happy that it goes so well... 
+now I need to think about what I will do next :( cause as for now I am `holy unemployed`
