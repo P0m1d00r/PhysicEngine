@@ -76,3 +76,6 @@ tbh I don't really know what else I can write about that... it works
 
 Today I was working on settings menu and fullscreen mode... it required from me some code refactoring like changing config structure...
 I still don't like settings menu layout, so I will probably be working on that in near future
+
+### 30.11.2026 Day 12:
+Ok... at 30 i was mostly working on overall look of the game (colors, fonts etc.)

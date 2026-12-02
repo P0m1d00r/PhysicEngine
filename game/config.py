@@ -10,6 +10,7 @@ scale = screen_width / 48
 MAP_WIDTH = 75
 MAP_HEIGHT = 37.5
 menuScaleMultiplier = 2
+gameTime = 0
 
 fontLevelLabel: pygame.font.Font = None
 fontButton: pygame.font.Font = None
@@ -52,6 +53,11 @@ def getMapHeight():
     return MAP_HEIGHT * scale
 def getMapWidth():
     return MAP_WIDTH * scale
+def getGameTime():
+    return gameTime
+def setGameTime(value: int):
+    global gameTime
+    gameTime = value
 
 
 def getFontLevelLabel():

@@ -1,10 +1,11 @@
 from engine.world import World
 from engine.classes import WorldObject, Circle, Rectangle, Position
 from engine.collisions import getRectangleCorners, checkColision
-from game.config import getMapWidth, getMapHeight, getScale, getScreenWidth, getScreenHeight, setScreenWidth, setScreenHeight, setMenuScaleMultiplier
+from game.config import getMapWidth, getMapHeight, getScale, fontLevelLabel, getGameTime, setGameTime, getScreenWidth, getScreenHeight, setScreenWidth, setScreenHeight, setMenuScaleMultiplier
 from game.gameMenu import openGameMenu
 from game.levels import getLevels, getCurrentPaletteColor
 from game.mainMenu import mainMenu
+from game.winScreen import showWinScreen
 
 import pygame
 import threading
@@ -48,6 +49,11 @@ def generateFrame(screen: pygame.Surface, world: World):
     screen.fill(background)
     for object in world.objects:
         drawObject(object, screen)
+    time = getGameTime()
+    parsedTime = f'{str(time // 1000 // 60)}:{str(time // 1000 - time // 1000 // 60 * 60).zfill(2)}:{str(time - time // 1000 * 1000).zfill(3)}'
+    label = fontLevelLabel.render(parsedTime, False , (255,255,255), (0,0,0))
+    labelRect = label.get_rect(center=(getScreenWidth() - label.get_width() / 2, 0 + label.get_height() / 2))
+    screen.blit(label, labelRect)
     pygame.display.flip()
 
 def openMainMenu(screen: pygame.Surface, clock: pygame.time.Clock):
@@ -108,6 +114,8 @@ def game(screen: pygame.Surface, clock: pygame.time.Clock):
     while True:
         time = clock.tick(60)
         jumpingCooldown -= time
+        gameTime = getGameTime()
+        setGameTime(gameTime + time)
 
         # actions
         events = pygame.event.get()
@@ -133,6 +141,8 @@ def game(screen: pygame.Surface, clock: pygame.time.Clock):
         world.update(time / 1000)
         # win condition
         if checkColision(player, finish):
+            showWinScreen(screen, clock, level)
+            setGameTime(0)
             level += 1
             if level < levelsNumber:
                 buildLevel(level)
