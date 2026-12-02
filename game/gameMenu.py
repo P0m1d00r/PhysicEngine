@@ -26,17 +26,23 @@ def openMainMenu():
 
 def addPlayerMass():
     global playerObj
-    playerObj.mass += 1
+    if playerObj.mass == 1:
+        playerObj.mass = 10
+    else:
+        playerObj.mass += 10
 
 def subPlayerMass():
     global playerObj
-    if playerObj.mass > 1:
-        playerObj.mass -= 1
+    if playerObj.mass > 10:
+        playerObj.mass -= 10
+    elif playerObj.mass == 10:
+        playerObj.mass = 1
 
 def addPlayerRestitution():
     global playerObj
-    playerObj.restitution += 0.1
-    playerObj.restitution = round(playerObj.restitution, 1)
+    if playerObj.restitution < 1:
+        playerObj.restitution += 0.1
+        playerObj.restitution = round(playerObj.restitution, 1)
 
 def subPlayerRestitution():
     global playerObj
